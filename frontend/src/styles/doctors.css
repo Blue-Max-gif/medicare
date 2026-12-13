@@ -1,0 +1,519 @@
+
+/* ================================
+   DOCTORS PAGE
+================================ */
+
+.doctor-directory {
+  margin-top: 28px;
+  width: 100%;
+}
+
+.page-content .page-heading {
+  margin-top: 12px;
+  margin-bottom: 30px;
+}
+
+/* ================================
+   ADD DOCTOR BUTTON
+================================ */
+
+.add-doctor-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: #0875cf;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.add-doctor-btn:hover {
+  background: #065ca5;
+  transform: translateY(-1px);
+}
+
+/* ================================
+   DOCTOR STATISTICS
+================================ */
+
+.page-content .stats-grid {
+  margin-bottom: 28px;
+}
+
+.page-content .stat-card {
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  transition: 0.2s ease;
+}
+
+.page-content .stat-card:hover {
+  transform: translateY(-3px);
+}
+
+/* ================================
+   DOCTOR TOOLBAR
+================================ */
+
+.doctor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.doctor-toolbar h3 {
+  font-size: 17px;
+  color: #26364d;
+  margin: 0;
+}
+
+.doctor-toolbar p {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 6px;
+}
+
+.doctor-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  background: #f5f7fa;
+  border: 1px solid #edf0f5;
+  color: #94a3b8;
+}
+
+.doctor-search:focus-within {
+  border-color: #0875cf;
+  background: #fff;
+}
+
+.doctor-search input {
+  width: 210px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: #344563;
+}
+
+/* ================================
+   DOCTOR TABLE
+================================ */
+
+.doctor-directory .table-section {
+  background: #fff;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.doctor-directory .table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.doctor-directory table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+}
+
+.doctor-directory table thead {
+  background: #f7f9fc;
+}
+
+.doctor-directory table th {
+  padding: 15px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: #718096;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.doctor-directory table td {
+  padding: 15px 14px;
+  border-top: 1px solid #edf0f5;
+  font-size: 12px;
+  color: #526176;
+  white-space: nowrap;
+}
+
+.doctor-directory table tbody tr:hover {
+  background: #f9fbfd;
+}
+
+.doctor-name {
+  font-weight: 600;
+  color: #344563 !important;
+}
+
+/* ================================
+   DOCTOR STATUS
+================================ */
+
+.doctor-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.doctor-status.available {
+  background: #e6f8ef;
+  color: #16a36a;
+}
+
+.doctor-status.leave {
+  background: #fff3df;
+  color: #d58a21;
+}
+
+.doctor-status.unavailable {
+  background: #feecec;
+  color: #d64545;
+}
+
+/* ================================
+   ACTION BUTTONS
+================================ */
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.action-buttons button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  border: none;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.action-buttons button:hover {
+  background: #e0efff;
+  color: #0875cf;
+}
+
+.action-buttons button:last-child:hover {
+  background: #feecec;
+  color: #dc3545;
+}
+
+/* ================================
+   MODAL OVERLAY
+================================ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  overflow-y: auto;
+}
+
+/* ================================
+   MODAL CONTENT
+================================ */
+
+.modal-content {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 14px;
+  padding: 26px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+  animation: doctorModalOpen 0.25s ease;
+}
+
+@keyframes doctorModalOpen {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================
+   MODAL HEADER
+================================ */
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 23px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.modal-header h2 {
+  font-size: 19px;
+  color: #26364d;
+  margin: 0;
+}
+
+.close-modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.close-modal:hover {
+  background: #feecec;
+  color: #dc3545;
+}
+
+/* ================================
+   ADD / EDIT DOCTOR FORM
+================================ */
+
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.modal-content form label {
+  margin-top: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #344563;
+}
+
+.modal-content form input,
+.modal-content form select {
+  width: 100%;
+  min-height: 43px;
+  padding: 11px 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #344563;
+  font-size: 13px;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: 0.2s ease;
+}
+
+.modal-content form input:focus,
+.modal-content form select:focus {
+  border-color: #0875cf;
+  box-shadow: 0 0 0 3px rgba(8, 117, 207, 0.09);
+}
+
+.modal-content form input::placeholder {
+  color: #a0aec0;
+}
+
+.modal-content form input[readonly] {
+  background: #f5f7fa;
+  color: #718096;
+  cursor: not-allowed;
+}
+
+/* ================================
+   MODAL ACTIONS
+================================ */
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 23px;
+  padding-top: 17px;
+  border-top: 1px solid #edf0f5;
+}
+
+.cancel-btn {
+  padding: 11px 17px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  background: #fff;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background: #f5f7fa;
+}
+
+/* ================================
+   VIEW DOCTOR MODAL
+================================ */
+
+.doctor-view-modal {
+  max-width: 490px;
+}
+
+.doctor-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 0 22px;
+}
+
+.doctor-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #e7f2ff;
+  color: #0875cf;
+  margin-bottom: 14px;
+}
+
+.doctor-profile h3 {
+  margin: 0;
+  color: #26364d;
+  font-size: 19px;
+}
+
+.doctor-profile p {
+  margin: 7px 0 12px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+/* ================================
+   DOCTOR DETAILS
+================================ */
+
+.doctor-details-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #edf0f5;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.doctor-details-list div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 15px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.doctor-details-list div:last-child {
+  border-bottom: none;
+}
+
+.doctor-details-list span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.doctor-details-list strong {
+  color: #344563;
+  font-size: 12px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+  .doctor-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .doctor-search {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .doctor-search input {
+    width: 100%;
+  }
+
+  .page-content .page-heading {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .page-content .page-heading .add-doctor-btn {
+    width: 100%;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  .modal-content {
+    padding: 17px;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions button {
+    width: 100%;
+  }
+
+  .doctor-details-list div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .doctor-details-list strong {
+    text-align: left;
+  }
+}

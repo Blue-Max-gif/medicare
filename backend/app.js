@@ -10,6 +10,9 @@ const { errorHandler } = require("./middleware/errorHandler");
 
 const app = express();
 
+// Behind Vercel's proxy, this lets the login limit see each visitor's real address.
+if (process.env.VERCEL) app.set("trust proxy", 1);
+
 // upgrade-insecure-requests is off so the built app also works over plain http on a local network.
 app.use(helmet({ contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } } }));
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173" }));

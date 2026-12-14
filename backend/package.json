@@ -12,7 +12,8 @@
     "dev": "node --watch server.js",
     "create-admin": "node scripts/createAdmin.js",
     "seed": "node scripts/seed.js",
-    "test": "node --test tests/api.test.js"
+    "test": "node --test tests/api.test.js",
+    "reset-admin": "node scripts/resetAdmin.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
